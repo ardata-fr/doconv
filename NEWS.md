@@ -2,6 +2,21 @@
 
 ## Issues
 
+- On 'macOS', a conversion only touches the document it opened. The scripts
+  acted on the active document, window, workbook or presentation: when an
+  opening failed, they closed the one in front, without saving it, which
+  could be a document of the user or of another R session (the two checks of
+  a reverse dependency check run in parallel); and 'PowerPoint' and 'Excel'
+  exported the active file, which a click at the wrong moment could change.
+  The document is now designated itself, a workbook or a presentation by its
+  name, and one already open under the same name is refused with a message.
+  The application is quit at the end only if it was not running before and
+  holds no other document.
+- On 'macOS', a document that 'Word' cannot open gives "Word could not open
+  the document, it may be damaged.", and an application that does not answer,
+  because it shows a dialog such as the repair prompt of a damaged workbook,
+  says so.
+
 - A conversion or an update that fails says why: the message of 'Word',
   'PowerPoint', 'Excel' or 'LibreOffice' is added to "could not convert", where
   only `docx2pdf()` on 'Windows' gave it. A damaged document, a locked one or a

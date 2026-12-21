@@ -1,28 +1,45 @@
 set indocx to POSIX file "%s"
 set opdf to POSIX file "%s"
 
-set wasRunning to false
-
-if application "Microsoft PowerPoint" is running then
-  set wasRunning to true
-end if
+-- Only the presentation opened here is touched, designated by its name:
+-- another one may be open, by the user or by another session, and would be
+-- the active one.
+set AppleScript's text item delimiters to "/"
+set fileName to last text item of (POSIX path of indocx)
+set AppleScript's text item delimiters to ""
+set wasRunning to application "Microsoft PowerPoint" is running
+set opened to false
 
 try
   tell application "Microsoft PowerPoint"
+    if exists presentation fileName then
+      error "A presentation named " & fileName & " is already open in PowerPoint, close it first."
+    end if
     open indocx
-    save active presentation in opdf as save as PDF
-    close active presentation
+    set opened to true
+    save presentation fileName in opdf as save as PDF
+    close presentation fileName
+    set opened to false
   end tell
-on error errMsg
-  try
-    tell application "Microsoft PowerPoint" to close active presentation
-  end try
-  if not wasRunning then
-    tell application "Microsoft PowerPoint" to quit
+on error errMsg number errNum
+  if errNum is -1712 then
+    error "PowerPoint did not answer in time: it is probably showing a dialog, left open for you to answer."
   end if
-  error errMsg
+  if opened then
+    try
+      tell application "Microsoft PowerPoint" to close presentation fileName
+    end try
+  end if
+  quitIfUnused(wasRunning)
+  error errMsg number errNum
 end try
 
-if not wasRunning then
-  tell application "Microsoft PowerPoint" to quit
-end if
+quitIfUnused(wasRunning)
+
+on quitIfUnused(wasRunning)
+  if not wasRunning then
+    tell application "Microsoft PowerPoint"
+      if (count of presentations) is 0 then quit
+    end tell
+  end if
+end quitIfUnused
