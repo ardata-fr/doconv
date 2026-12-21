@@ -360,3 +360,24 @@ docx_hide_revisions <- function(input, dir) {
 libreoffice_env <- function() {
   if (is_unix()) c("current", LD_LIBRARY_PATH = "") else "current"
 }
+
+# Stops with the cause the application reported (`res`, from processx::run()):
+# a bare "could not convert" leaves the user to guess between a damaged file,
+# a locked one and a permission. osascript prefixes its message with the path
+# of the temporary script, which says nothing to the user.
+stop_conversion <- function(input, res = NULL, verb = "convert") {
+  why <- ""
+  if (!is.null(res)) {
+    why <- trimws(paste(res$stderr, collapse = "\n"))
+    why <- gsub("(?m)^.*?execution error: ", "", why, perl = TRUE)
+    if (identical(res$status, 0L) && !nzchar(why)) {
+      why <- "no file was written"
+    }
+  }
+  msg <- paste0("could not ", verb, " ", input)
+  if (nzchar(why)) {
+    msg <- paste0(msg, ": ", why)
+  }
+  stop(msg, call. = FALSE)
+}
+

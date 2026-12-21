@@ -124,7 +124,7 @@ to_pdf <- function(input, output = gsub("\\.[[:alnum:]]+$", ".pdf", input),
     }
     success <- res$status == 0
 
-    if(!success) stop("could not convert ", input, call. = FALSE)
+    if (!success) stop_conversion(input, res)
 
     file_set_new <- list.files(default_root, full.names = TRUE)
     file_set_new <- setdiff(file_set_new, file_set_origin)

@@ -104,7 +104,7 @@ docx2pdf_osx <- function(input, output = gsub("\\.(docx|doc|rtf)$", ".pdf", inpu
   }
   rm_working_directory()
 
-  if(!success) stop("could not convert ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }
@@ -152,7 +152,7 @@ docx2pdf_win <- function(input, output = gsub("\\.(docx|doc|rtf)$", ".pdf", inpu
 
   rm_working_directory()
 
-  if(!success) stop("could not convert ", input, res$stderr, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }
@@ -214,7 +214,7 @@ docx_update_osx <- function(input){
   res <- run("osascript", script_path, error_on_status = FALSE)
   success <- res$status == 0
 
-  if (!success) stop("could not update ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res, verb = "update")
 
   success
 }
@@ -246,7 +246,7 @@ docx_update_win <- function(input){
     stop_on_wrong_ps_exec_policy()
   }
 
-  if (!success) stop("could not update ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res, verb = "update")
 
   success
 }
@@ -343,7 +343,7 @@ pptx2pdf_osx <- function(input, output = gsub("\\.(pptx|ppt)$", ".pdf", input, i
 
   rm_working_directory()
 
-  if(!success) stop("could not convert ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }
@@ -379,7 +379,7 @@ pptx2pdf_win <- function(input, output = gsub("\\.(pptx|ppt)$", ".pdf", input, i
     stop_on_wrong_ps_exec_policy()
   }
 
-  if(!success) stop("could not convert ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }
@@ -480,7 +480,7 @@ xlsx2pdf_osx <- function(input, output = gsub("\\.(xlsx|xlsm)$", ".pdf", input, 
 
   rm_working_directory()
 
-  if(!success) stop("could not convert ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }
@@ -516,7 +516,7 @@ xlsx2pdf_win <- function(input, output = gsub("\\.(xlsx|xlsm)$", ".pdf", input, 
     stop_on_wrong_ps_exec_policy()
   }
 
-  if(!success) stop("could not convert ", input, call. = FALSE)
+  if (!success) stop_conversion(input, res)
 
   output
 }

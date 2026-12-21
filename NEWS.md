@@ -1,3 +1,14 @@
+# doconv 0.4.3
+
+## Issues
+
+- A conversion or an update that fails says why: the message of 'Word',
+  'PowerPoint', 'Excel' or 'LibreOffice' is added to "could not convert", where
+  only `docx2pdf()` on 'Windows' gave it. A damaged document, a locked one or a
+  denied access could not be told apart. For example, a malformed 'Word'
+  document now gives "could not convert doc.docx: The variable theActiveDoc is
+  not defined. (-2700)" on 'macOS'.
+
 # doconv 0.4.2
 
 ## Issues
