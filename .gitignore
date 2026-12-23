@@ -5,3 +5,5 @@
 revdep
 Dockerfile
 dev_local
+tests/testthat/_problems/
+tests/testthat/testthat-problems.rds

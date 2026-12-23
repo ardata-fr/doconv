@@ -8,3 +8,5 @@
 ^Dockerfile$
 ^inst/medias$
 ^dev_local
+^tests/testthat/_problems$
+^tests/testthat/testthat-problems\.rds$
