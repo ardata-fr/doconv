@@ -2,6 +2,11 @@
 
 ## Issues
 
+- On 'macOS', `pptx2pdf()` gave, about one time in two, a PDF of one page or
+  an empty one when 'PowerPoint' was not running: just launched, it answers
+  before it can export the whole presentation. It is now given a few seconds
+  to get ready, which costs the first conversion of a series about five
+  seconds.
 - On 'macOS', a conversion only touches the document it opened. The scripts
   acted on the active document, window, workbook or presentation: when an
   opening failed, they closed the one in front, without saving it, which

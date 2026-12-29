@@ -8,6 +8,20 @@ set AppleScript's text item delimiters to "/"
 set fileName to last text item of (POSIX path of indocx)
 set AppleScript's text item delimiters to ""
 set wasRunning to application "Microsoft PowerPoint" is running
+
+-- Just launched, PowerPoint answers before it can export a whole
+-- presentation: the PDF would hold one slide, or none.
+if not wasRunning then
+  tell application "Microsoft PowerPoint" to launch
+  repeat 120 times
+    try
+      tell application "Microsoft PowerPoint" to count of presentations
+      exit repeat
+    end try
+    delay 0.5
+  end repeat
+  delay 5
+end if
 set opened to false
 
 try
